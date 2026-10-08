@@ -269,8 +269,17 @@ function analyseSlice(originalTitle, sliceNum, csvPath, parameters) {
 		run("Duplicate...", "title=Mito_mask");
 	}
 
-    apply3DThreshold(parameters);
-    rename("Mito_mask");
+	apply3DThreshold(parameters);
+	
+	// Close the original image used for thresholding
+	selectWindow("Mito_mask");
+	close();
+	
+	// Select the thresholded image
+	selectWindow("Mito_mask thresholded");
+	
+	// Rename it so the rest of your macro works unchanged
+	rename("Mito_mask");
     
 
 
@@ -398,19 +407,6 @@ function analyseSlice(originalTitle, sliceNum, csvPath, parameters) {
 		    continue;
 		}
 
-		// Show ovals on original Mito and Mito_mask for checking
-        selectWindow("Mito");
-        setSlice(sliceNum);
-        roiManager("Show All");
-
-        selectWindow("Mito_mask");
-        roiManager("Show All");
-        waitForUser(
-            "Check varicosity ROIs on mito images",
-            "The ellipse ROIs are now shown on the original Mito image and Mito_mask.\n\n" +
-            "Check that the mitochondrial mask matches the signal inside the varicosities.\n\n" +
-            "Click OK to measure and save."
-        );
         // ----------------------------
         // 3. Measure each varicosity
         // ----------------------------
@@ -449,6 +445,7 @@ function analyseSlice(originalTitle, sliceNum, csvPath, parameters) {
             
             // Measure mitochondrial area fraction inside same ROI
             selectWindow("Mito_mask");
+            waitForUser("Check mask");
             roiManager("Select", v);
 
            getStatistics(areaMask, meanMask, minMask, maxMask, stdMask);
