@@ -125,7 +125,7 @@ This workflow was developed and tested using:
 
 The 3D Adaptive Threshold plugin currently requires Java 8 and may not function correctly with newer Fiji releases bundled with Java 21 or later.
 
-If the macro reports errors related to the **3D Threshold** command, use Fiji 1.54p running Java 8.
+If the macro reports errors related to the **3D Threshold** command, use Fiji 1.54p running Java 8 (FIJI Stable Release).
 
 ---
 
