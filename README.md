@@ -4,6 +4,7 @@ A semi-automated Fiji/ImageJ macro for quantifying neurite beads/varicosities an
 
 The workflow standardises manual neurite annotation while automating varicosity morphology measurements and mitochondrial quantification.
 
+![Neurite beading analysis workflow](beading%20methods.svg)
 ---
 
 ## Features
