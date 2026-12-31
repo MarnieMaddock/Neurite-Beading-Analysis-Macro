@@ -1,5 +1,7 @@
 # Neurite Beading / Varicosity Analysis for Fiji
 
+[![DOI](https://zenodo.org/badge/github/1293232266.svg)](https://doi.org/10.5281/zenodo.25820834)
+
 A semi-automated Fiji/ImageJ macro for quantifying neurite beads/varicosities and mitochondrial occupancy from fluorescence microscopy images.
 
 The workflow standardises manual neurite annotation while automating varicosity morphology measurements and mitochondrial quantification.
@@ -150,7 +152,9 @@ setAutoThreshold("Otsu dark");
 run("Convert to Mask");
 ---
 
+## Citation
 
+Image analysis was performed using a custom Fiji/ImageJ macro (Maddock, 2026), with source code and documentation available on GitHub and the archived software available through Zenodo https://doi.org/10.5281/zenodo.25820834
 
 ## License
 
